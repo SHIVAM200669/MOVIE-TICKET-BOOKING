@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Movie Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Notification Banner -->
+    <div class="notification-banner" style="background: linear-gradient(90deg, #ef4444, #b91c1c);">
+        <i class="fa-solid fa-shield-halved"></i> Administrator Mode
+    </div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav class="glass-nav" style="position: sticky; top: 0; z-index: 100;">
+        <a href="#" class="logo">MovieBooking <span style="color: var(--danger); font-size: 1rem;">Admin</span></a>
+        <ul>
+            <li><a href="#" onclick="switchAdminTab('overview')" id="tab-overview" style="color: var(--primary);">Overview</a></li>
+            <li><a href="#" onclick="switchAdminTab('movies')" id="tab-movies">Manage Movies</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Admin Content Area -->
+    <main class="container" style="flex-direction: column; justify-content: flex-start; padding-top: 2rem; max-width: 1200px; margin: 0 auto; width: 100%;">
+        
+        <!-- ==============================
+             TAB 1: OVERVIEW & ANALYTICS
+             ============================== -->
+        <div id="section-overview" style="width: 100%; display: block;" class="fade-in">
+            <h2 style="margin-bottom: 1.5rem; font-size: 2rem;"><i class="fa-solid fa-chart-pie"></i> Platform Overview</h2>
+            
+            <!-- Stats Strip -->
+            <div class="stats-strip" style="border-radius: 12px; margin-bottom: 2rem; padding: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div class="stat-item" style="flex: 1; min-width: 200px;">
+                        <i class="fa-solid fa-users" style="color: #3b82f6;"></i>
+                        <div>
+                            <h3 id="adminTotalUsers">0</h3>
+                            <p>Registered Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-item" style="flex: 1; min-width: 200px;">
+                        <i class="fa-solid fa-ticket" style="color: #10b981;"></i>
+                        <div>
+                            <h3 id="adminTotalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-item" style="flex: 1; min-width: 200px;">
+                        <i class="fa-solid fa-film" style="color: #8b5cf6;"></i>
+                        <div>
+                            <h3 id="adminTotalMovies">0</h3>
+                            <p>Active Movies</p>
+                        </div>
+                    </div>
+                    <div class="stat-item" style="flex: 1; min-width: 200px;">
+                        <i class="fa-solid fa-sack-dollar" style="color: #f59e0b;"></i>
+                        <div>
+                            <h3 id="adminTotalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="glass-card" style="padding: 1.5rem; width: 100%;">
+                <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-list-check"></i> Recent Bookings</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <th>Booking ID</th>
+                                <th>User</th>
+                                <th>Movie</th>
+                                <th>Theater</th>
+                                <th>Seats</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBookingsTableBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==============================
+             TAB 2: MANAGE MOVIES
+             ============================== -->
+        <div id="section-movies" style="width: 100%; display: none;" class="fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 2rem;"><i class="fa-solid fa-video"></i> Manage Movies</h2>
+                <button class="btn btn-gradient btn-animate" style="width: auto; padding: 0.5rem 1.5rem; margin: 0;" onclick="openMovieModal()">
+                    <i class="fa-solid fa-plus"></i> Add New Movie
+                </button>
+            </div>
+            
+            <div class="glass-card" style="padding: 1.5rem; width: 100%;">
+                <div style="overflow-x: auto;">
+                    <table class="admin-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <th>ID</th>
+                                <th>Poster</th>
+                                <th>Title</th>
+                                <th>Theater</th>
+                                <th>Show Time</th>
+                                <th>Seats Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMoviesTableBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Add/Edit Movie -->
+    <div id="movieModal" class="modal-overlay">
+        <div class="modal-content glass-card" style="max-width: 500px; padding: 2rem;">
+            <div class="modal-header" style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
+                <h3 id="movieModalTitle" style="font-size: 1.5rem;">Add New Movie</h3>
+                <button class="close-btn" onclick="closeMovieModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="movieForm" onsubmit="saveMovie(event)">
+                <input type="hidden" id="movieIdInput">
+                
+                <div class="form-group">
+                    <label>Movie Title</label>
+                    <input type="text" id="movieTitle" required placeholder="e.g. Inception">
+                </div>
+                
+                <div class="form-group">
+                    <label>Theater Name</label>
+                    <input type="text" id="movieTheater" required placeholder="e.g. PVR Cinemas">
+                </div>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Genre</label>
+                        <input type="text" id="movieGenre" required placeholder="e.g. Sci-Fi">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Duration (mins)</label>
+                        <input type="number" id="movieDuration" required placeholder="e.g. 148">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Show Time</label>
+                        <input type="text" id="movieTime" required placeholder="e.g. Today, 7:00 PM">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Total Seats</label>
+                        <input type="number" id="movieTotalSeats" required value="40">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Image URL (Poster)</label>
+                    <input type="url" id="movieImg" required placeholder="https://...">
+                </div>
+                
+                <button type="submit" class="btn btn-gradient btn-animate" style="margin-top: 1.5rem;">Save Movie</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- External scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
