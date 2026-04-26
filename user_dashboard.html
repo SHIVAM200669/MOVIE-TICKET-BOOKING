@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Movie Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-bg" style="padding-top: 0;">
+    <!-- Notification Banner -->
+    <div class="notification-banner">
+        🎉 Welcome to the new MovieBooking! Book your tickets for the latest blockbusters now.
+    </div>
+
+    <nav class="glass-nav" style="position: sticky; top: 0; z-index: 100;">
+        <a href="#" class="logo">MovieBooking</a>
+        <ul>
+            <li><a href="user_dashboard.html" style="color: var(--primary);">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="my_bookings.html">My Bookings</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Full-Width Hero Section -->
+    <header class="hero-section fade-in" id="heroSection">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge" style="position: relative; display: inline-block; margin-bottom: 1rem; z-index: 2; top: auto; left: auto;">🔥
+                Featured</span>
+            <h1 id="heroTitle"
+                style="font-size: 3.5rem; margin-bottom: 0.5rem; text-shadow: 0 4px 10px rgba(0,0,0,0.8); z-index: 2; position: relative;">
+                Loading...</h1>
+            <div
+                style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; z-index: 2; position: relative;">
+                <span class="rating" id="heroRating">⭐ 0/5</span>
+                <span class="meta" id="heroMeta"
+                    style="margin: 0; text-shadow: 0 2px 5px rgba(0,0,0,0.8); color: white;">--</span>
+            </div>
+            <p class="description" id="heroDesc"
+                style="font-size: 1.1rem; max-width: 600px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); margin-bottom: 2rem; z-index: 2; position: relative; color: #e2e8f0; display: block; -webkit-line-clamp: unset;">
+                Loading description...</p>
+            <button id="heroBtn" class="btn btn-gradient btn-animate"
+                style="width: auto; padding: 1rem 2.5rem; font-size: 1.1rem; z-index: 2; position: relative;"
+                onclick="">Book Now</button>
+        </div>
+    </header>
+
+    <!-- Mini Stats Strip -->
+    <section class="stats-strip fade-in">
+        <div class="container" style="display: flex; justify-content: space-around; width: 100%;">
+            <div class="stat-item">
+                <i class="fa-solid fa-film"></i>
+                <div>
+                    <h3>20+</h3>
+                    <p>Movies</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-ticket"></i>
+                <div>
+                    <h3 id="statBookings">1500+</h3>
+                    <p>Bookings</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fa-solid fa-users"></i>
+                <div>
+                    <h3>500+</h3>
+                    <p>Happy Users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container layout-grid fade-in" style="margin-top: 2rem; margin-bottom: 4rem;">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="glass-card action-card" style="margin-bottom: 2rem;">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-action" onclick="window.location.href='movies.html'">
+                        <i class="fa-solid fa-film"></i>
+                        <div style="text-align: left;">
+                            <div>Browse Movies</div>
+                            <small style="font-size: 0.75rem; font-weight: normal; color: #cbd5e1;">Explore
+                                catalogue</small>
+                        </div>
+                    </button>
+                    <button class="btn btn-action secondary" onclick="window.location.href='my_bookings.html'">
+                        <i class="fa-solid fa-ticket"></i>
+                        <div style="text-align: left;">
+                            <div>My Bookings</div>
+                            <small style="font-size: 0.75rem; font-weight: normal; color: #cbd5e1;">View tickets</small>
+                        </div>
+                    </button>
+                    <button class="btn btn-action secondary"
+                        style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #34d399;"
+                        onclick="alert('Profile settings coming soon!')">
+                        <i class="fa-solid fa-user"></i>
+                        <div style="text-align: left;">
+                            <div>My Profile</div>
+                            <small style="font-size: 0.75rem; font-weight: normal; color: #cbd5e1;">Manage
+                                account</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card recent-activity-card">
+                <h2 style="margin-bottom: 1rem; font-size: 1.2rem;"><i class="fa-solid fa-clock-rotate-left"></i> Recent
+                    Activity</h2>
+                <div id="recentActivityContent">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Loading...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Now Showing -->
+            <div class="section-header">
+                <h2>Now Showing</h2>
+                <a href="movies.html" class="view-all-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="grid" id="nowShowingPreview"
+                style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; width: 100%;">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Trending -->
+            <div class="section-header">
+                <h2>🔥 Trending This Week</h2>
+            </div>
+            <div class="horizontal-scroll" id="trendingMovies">
+                <!-- Filled by JS -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadHomeDashboard === 'function') {
+                loadHomeDashboard();
+            }
+        });
+    </script>
+</body>
+
+</html>
